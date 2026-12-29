@@ -9,6 +9,21 @@
 .club-title{display:flex;align-items:center;gap:15px}.club-mark{width:56px;height:56px;flex:none;filter:drop-shadow(0 3px 5px #0007)}.table-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px 8px;color:#b6c7be;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.table-caption span:last-child{color:#d9b97f;letter-spacing:.07em}.tablewrap{border-radius:19px}@media(max-width:560px){.club-mark{width:38px;height:38px}.club-title{gap:8px}.table-caption{font-size:8px;padding:3px 3px 6px}}
 .table-stage{position:relative}.cue-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}body{overflow-x:clip}
 .strike-options{flex-wrap:wrap}.tip-ball:after{left:var(--tip-x,9px)}
+
+.touch-dock{display:none}
+@media (pointer:coarse), (max-width:720px){
+ main{padding-bottom:calc(158px + env(safe-area-inset-bottom,0px))}
+ #shoot{display:none}
+ .touch-dock{display:grid;gap:8px;position:fixed;bottom:0;left:0;right:0;z-index:10;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:#18282bf5;border-top:1px solid #506463;box-shadow:0 -5px 20px #0005;backdrop-filter:blur(12px)}
+ .touch-row{display:flex;align-items:center;gap:8px}
+ .touch-row button{min-width:46px;min-height:44px;padding:6px 12px;touch-action:none}
+ .touch-label{font-size:13px;font-weight:650;color:var(--muted)}
+ #aim-pad{flex:1;min-width:0;min-height:44px;display:grid;place-items:center;border:1px solid #506463;border-radius:10px;background:#142327;color:var(--muted);font-size:12px;touch-action:none;user-select:none;-webkit-user-select:none}
+ #aim-pad[aria-disabled="true"]{opacity:.45}
+ #touch-shoot{flex:1}
+ .touch-power{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+ .touch-power .charge-track{min-width:20px}
+}
 </style><meta name="description" content="Play Corner Pocket Billiards, an eight-ball game with five AI difficulties, realistic ball motion, and online or local multiplayer.">
 <meta name="theme-color" content="#101c20">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -20,11 +35,16 @@
 <section class="difficulty-panel" id="difficulty-panel"><div class="difficulty-head"><label for="difficulty">AI difficulty</label><output id="difficulty-name" for="difficulty">Intermediate</output></div><input type="range" id="difficulty" min="1" max="5" step="1" value="3" aria-describedby="difficulty-description"><div class="difficulty-ticks" id="difficulty-ticks"></div><p class="difficulty-description" id="difficulty-description"></p></section>
 <section class="online-panel" id="online-panel" hidden><p>One player creates an invite and shares the text with the other. The other player pastes it, creates a reply, and shares the reply back. The host pastes the reply and connects. Both players need a copy of this game open.</p><p>Internet play uses a public STUN service to find a direct connection. Some networks may prevent a connection.</p><textarea id="signal" aria-label="Connection invite or reply" placeholder="Paste an invite or reply here, or copy the text generated below."></textarea><div class="online-actions"><button id="invite">Create invite</button><button id="reply">Create reply</button><button id="connect">Connect reply</button><button id="copy">Copy text</button><button id="disconnect">Disconnect</button></div><p class="connection-status" id="connection-status" role="status">Not connected.</p></section>
 <section class="players" aria-label="Players"><div class="player" id="p0"><div class="playerhead"><span class="name" id="name0">You</span><span class="tag" id="t0"></span></div><div class="group" id="g0"></div><div class="mini" id="m0"></div></div><div class="player" id="p1"><div class="playerhead"><span class="name" id="name1">Computer</span><span class="tag" id="t1"></span></div><div class="group" id="g1"></div><div class="mini" id="m1"></div></div></section>
-<div class="tablewrap"><div class="table-caption"><span>Eight-ball table</span><span>Emerald suede</span></div><div class="table-stage"><canvas id="table" width="1084" height="584" tabindex="0" aria-label="Billiards table. Aim with the pointer. Hold the left mouse button and release to shoot. Arrow keys adjust aim."></canvas><svg id="cue-overlay" class="cue-overlay" viewBox="0 0 1084 584" aria-hidden="true"><defs><linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#95683e"/><stop offset=".27" stop-color="#dfb77b"/><stop offset=".5" stop-color="#f7dba4"/><stop offset=".8" stop-color="#c89a61"/><stop offset="1" stop-color="#805633"/></linearGradient><linearGradient id="grip" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38271c"/><stop offset=".45" stop-color="#936948"/><stop offset="1" stop-color="#38241a"/></linearGradient><pattern id="wrap" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#d2a477" stroke-opacity=".35" stroke-width=".8"/></pattern></defs><g id="cue-art"><path d="M0 -2 L-580 -6 Q-586 0 -580 6 L0 2Z" fill="url(#shaft)" stroke="#5c402a" stroke-width=".6"/><path d="M-15 -1 L-385 -3 M-18 1 L-385 2" stroke="#9b7448" stroke-opacity=".45" stroke-width=".6"/><path d="M-390 -4.7 L-578 -6 L-578 6 L-390 4.7Z" fill="url(#grip)"/><path d="M-420 -5 L-550 -6 L-550 6 L-420 5Z" fill="url(#wrap)"/><path d="M-388 -4.7V4.7 M-416 -5V5 M-552 -6V6 M-578 -6V6" stroke="#d0ad70" stroke-width="2"/><path d="M-580 -6 Q-586 0 -580 6" fill="#28231e"/><path d="M-3 -2 L-14 -2.2 L-14 2.2 L-3 2Z" fill="#e9ddbc"/><path d="M0 -2 L-3 -2 L-3 2 L0 2Z" fill="#326a91"/></g></svg></div></div>
+<div class="tablewrap"><div class="table-caption"><span>Eight-ball table</span><span>Emerald suede</span></div><div class="table-stage"><canvas id="table" width="1084" height="584" tabindex="0" aria-label="Billiards table. Drag on the table to aim on touch screens. Use the separate Shoot button to shoot. On a computer, aim with the pointer and hold and release the left mouse button. Arrow keys adjust aim."></canvas><svg id="cue-overlay" class="cue-overlay" viewBox="0 0 1084 584" aria-hidden="true"><defs><linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#95683e"/><stop offset=".27" stop-color="#dfb77b"/><stop offset=".5" stop-color="#f7dba4"/><stop offset=".8" stop-color="#c89a61"/><stop offset="1" stop-color="#805633"/></linearGradient><linearGradient id="grip" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38271c"/><stop offset=".45" stop-color="#936948"/><stop offset="1" stop-color="#38241a"/></linearGradient><pattern id="wrap" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#d2a477" stroke-opacity=".35" stroke-width=".8"/></pattern></defs><g id="cue-art"><path d="M0 -2 L-580 -6 Q-586 0 -580 6 L0 2Z" fill="url(#shaft)" stroke="#5c402a" stroke-width=".6"/><path d="M-15 -1 L-385 -3 M-18 1 L-385 2" stroke="#9b7448" stroke-opacity=".45" stroke-width=".6"/><path d="M-390 -4.7 L-578 -6 L-578 6 L-390 4.7Z" fill="url(#grip)"/><path d="M-420 -5 L-550 -6 L-550 6 L-420 5Z" fill="url(#wrap)"/><path d="M-388 -4.7V4.7 M-416 -5V5 M-552 -6V6 M-578 -6V6" stroke="#d0ad70" stroke-width="2"/><path d="M-580 -6 Q-586 0 -580 6" fill="#28231e"/><path d="M-3 -2 L-14 -2.2 L-14 2.2 L-3 2Z" fill="#e9ddbc"/><path d="M0 -2 L-3 -2 L-3 2 L0 2Z" fill="#326a91"/></g></svg></div></div>
 <div class="status" role="status" aria-live="polite"><span class="light"></span><span id="status"></span></div>
 <section class="controlpanel"><div class="controls"><div class="power"><span>Shot power</span><div class="charge-track" id="power" role="progressbar" aria-label="Shot power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="charge-fill" id="charge-fill"></div></div><output id="value">0%</output></div><div class="actions"><button id="sound" class="quiet" aria-pressed="true">Sound on</button><button id="shoot" class="primary">Hold to shoot</button></div></div><div class="strike-controls"><span class="strike-label">Cue contact</span><div class="strike-options" role="group" aria-label="Cue contact"><button data-spin="-0.7" aria-pressed="false"><span class="tip-ball" style="--tip:16px"></span>Draw</button><button data-spin="0" aria-pressed="true"><span class="tip-ball" style="--tip:9px"></span>Center</button><button data-spin="0.7" aria-pressed="false"><span class="tip-ball" style="--tip:2px"></span>Follow</button><button data-spin="0" data-side="-0.65" aria-pressed="false"><span class="tip-ball" style="--tip:9px;--tip-x:3px"></span>Left</button><button data-spin="0" data-side="0.65" aria-pressed="false"><span class="tip-ball" style="--tip:9px;--tip-x:16px"></span>Right</button></div><span class="strike-help">Choose how the cue ball reacts after contact.</span></div><p class="hint" id="hint"></p></section>
-<details><summary>How to play</summary><ul><li>Choose an AI opponent, an online opponent, or local two-player play. Aim with the pointer, hold the left mouse button, then release to shoot. You can also hold and release the Shoot button.</li><li>Power builds while you hold and reaches maximum after 1.6 seconds.</li><li>The first legally pocketed solid or stripe assigns the groups. Keep shooting when you pocket your own ball.</li><li>Hit your group first, or any non-8 object ball while the table is open. After contact, a ball must reach a cushion or be pocketed.</li><li>A foul gives the other player ball in hand. Click or tap a clear spot to place the cue ball.</li><li>Clear your group, then pocket the 8 ball to win. Pocketing it early or with a foul loses. On the break, the 8 is spotted back on the table.</li><li>Use the left and right arrow keys on the table for fine aim. Hold and release Space to shoot.</li></ul></details>
+<details><summary>How to play</summary><ul><li>Choose an AI opponent, an online opponent, or local two-player play. On a phone, drag on the table to aim. Use Fine aim for small adjustments, then hold and release the separate Shoot button. On a computer, aim with the pointer and hold and release the left mouse button or Shoot button.</li><li>Power builds while you hold and reaches maximum after 1.6 seconds.</li><li>The first legally pocketed solid or stripe assigns the groups. Keep shooting when you pocket your own ball.</li><li>Hit your group first, or any non-8 object ball while the table is open. After contact, a ball must reach a cushion or be pocketed.</li><li>A foul gives the other player ball in hand. Click or tap a clear spot to place the cue ball.</li><li>Clear your group, then pocket the 8 ball to win. Pocketing it early or with a foul loses. On the break, the 8 is spotted back on the table.</li><li>Use the left and right arrow keys on the table for fine aim. Hold and release Space to shoot.</li></ul></details>
 <details><summary>Cue contact and AI strategy</summary><p>Draw and Follow apply backspin and topspin. Center starts with no deliberate spin. Left and Right apply side spin, which changes cushion rebounds. Cloth friction gradually changes sliding into rolling.</p><p>Higher AI levels compare possible shots, cue-ball positions, and defensive leaves. Billiards Professional also considers banks and checks how sensitive a shot is to small aiming changes.</p><p>Strategy references include <a href="https://drdavepoolinfo.com/faq/strategy/8-ball/" target="_blank" rel="noopener noreferrer">eight-ball strategy</a>, <a href="https://drdavepoolinfo.com/tutorial/cue-ball-control/" target="_blank" rel="noopener noreferrer">cue-ball control</a>, and <a href="https://drdavepoolinfo.com/faq/safety/strategy/" target="_blank" rel="noopener noreferrer">safety strategy</a> from Dr. Dave Pool Info.</p></details>
+
+<section class="touch-dock" aria-label="Touch controls">
+ <div class="touch-row"><span class="touch-label">Fine aim</span><button id="aim-left" aria-label="Aim slightly left">−</button><div id="aim-pad" tabindex="0" role="group" aria-label="Drag left or right for fine aim">Drag left / right</div><button id="aim-right" aria-label="Aim slightly right">+</button></div>
+ <div class="touch-row"><button id="touch-shoot" class="primary">Hold to shoot</button><div class="touch-power"><div class="charge-track" aria-hidden="true"><div class="charge-fill" id="touch-power-fill"></div></div><output id="touch-value">0%</output></div></div>
+</section>
 </main><script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), canvas=$('table'), ctx=canvas.getContext('2d');
@@ -77,14 +97,14 @@ function turnText(p,action){let n=nameOf(p);return action==='break'?n+(n==='You'
 const chargeTime=1600;
 function setPower(value){
  if(value===power)return;
- power=value;$('charge-fill').style.width=value+'%';$('value').textContent=value+'%';$('power').setAttribute('aria-valuenow',String(value));
+ power=value;$('charge-fill').style.width=value+'%';$('value').textContent=value+'%';$('power').setAttribute('aria-valuenow',String(value));$('touch-power-fill').style.width=value+'%';$('touch-value').textContent=value+'%';
 }
 function chargeValue(){return charge?Math.max(10,Math.min(100,Math.round((performance.now()-charge.start)/chargeTime*100))):0;}
 function beginCharge(source,id){
  if(phase!=='aim'||charge||!canControl())return false;
- charge={source,id,start:performance.now()};setPower(10);$('shoot').classList.add('charging');return true;
+ charge={source,id,start:performance.now()};setPower(10);$('shoot').classList.add('charging');$('touch-shoot').classList.add('charging');return true;
 }
-function cancelCharge(){charge=null;setPower(0);$('shoot').classList.remove('charging');}
+function cancelCharge(){charge=null;setPower(0);$('shoot').classList.remove('charging');$('touch-shoot').classList.remove('charging');}
 function releaseCharge(source,id){
  if(!charge||charge.source!==source||charge.id!==id)return;
  let strength=chargeValue();cancelCharge();shoot(strength,'human');
@@ -116,7 +136,10 @@ function update(msg){
   });
  }
  $('shoot').disabled=phase!=='aim'||!canControl();
- $('hint').textContent=phase==='waiting'?'Waiting for the online connection or game state.':phase==='over'?'Start a new game to play again.':mode==='ai'&&turn===1?'Computer is playing.':mode==='online'&&!canControl()?'Waiting for your opponent.':phase==='hand'?'Click or tap a clear spot to place the cue ball.':phase==='rolling'?'Balls in motion.':'Aim with the pointer. Hold the left mouse button and release to shoot. Longer holds give more power.';
+ $('touch-shoot').disabled=$('shoot').disabled;
+ $('aim-left').disabled=$('shoot').disabled;$('aim-right').disabled=$('shoot').disabled;
+ $('aim-pad').setAttribute('aria-disabled',String($('shoot').disabled));
+ $('hint').textContent=phase==='waiting'?'Waiting for the online connection or game state.':phase==='over'?'Start a new game to play again.':mode==='ai'&&turn===1?'Computer is playing.':mode==='online'&&!canControl()?'Waiting for your opponent.':phase==='hand'?'Click or tap a clear spot to place the cue ball.':phase==='rolling'?'Balls in motion.':(window.matchMedia('(pointer:coarse), (max-width:720px)').matches?'Drag on the table to aim. Use Fine aim for small adjustments. Hold and release the separate Shoot button to shoot.':'Aim with the pointer. Hold the left mouse button and release to shoot. Longer holds give more power.');
  scheduleAI();
 }
 function beep(freq,dur,vol=.055){
@@ -449,28 +472,69 @@ function scheduleAI(){
  },difficulty===5?350:700);
 }
 function pointer(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*(W+2*M)-M,y:(e.clientY-r.top)/r.height*(H+2*M)-M};}
-canvas.addEventListener('pointermove',e=>{if(!canControl())return;let p=pointer(e);if(phase==='aim'&&!charge)angle=Math.atan2(p.y-cue().y,p.x-cue().x);else if(phase==='hand')handPos=p;});
+let touchAimPointer=null,touchPlacePointer=null;
+function touchInput(e){return e.pointerType==='touch'||e.pointerType==='pen';}
+function aimAt(p){let dx=p.x-cue().x,dy=p.y-cue().y;if(Math.hypot(dx,dy)>12)angle=Math.atan2(dy,dx);}
+function placeAt(p){handPos=p;if(validPlace(p)){placeCue(p);if(mode==='online')send({type:'place',x:p.x,y:p.y});}}
+canvas.addEventListener('pointermove',e=>{
+ if(!canControl())return;
+ let p=pointer(e);
+ if(touchInput(e)){
+  if(e.pointerId===touchAimPointer&&phase==='aim'&&!charge)aimAt(p);
+  if(e.pointerId===touchPlacePointer&&phase==='hand')handPos=p;
+ }else if(phase==='aim'&&!charge)angle=Math.atan2(p.y-cue().y,p.x-cue().x);
+ else if(phase==='hand')handPos=p;
+});
 canvas.addEventListener('pointerdown',e=>{
  if(e.button!==0||!e.isPrimary||!canControl())return;
- let p=pointer(e);canvas.focus({preventScroll:true});
- if(phase==='hand'){handPos=p;if(validPlace(p)){placeCue(p);if(mode==='online')send({type:'place',x:p.x,y:p.y});}}
+ let p=pointer(e);
+ if(touchInput(e)){
+  if(phase==='aim'&&!charge){touchAimPointer=e.pointerId;aimAt(p);}
+  else if(phase==='hand'){touchPlacePointer=e.pointerId;handPos=p;}
+  else return;
+  e.preventDefault();canvas.setPointerCapture(e.pointerId);return;
+ }
+ canvas.focus({preventScroll:true});
+ if(phase==='hand')placeAt(p);
  else if(phase==='aim'&&!charge){angle=Math.atan2(p.y-cue().y,p.x-cue().x);if(beginCharge('pointer',e.pointerId)){e.preventDefault();canvas.setPointerCapture(e.pointerId);}}
 });
-function placeCue(p){Object.assign(cue(),{x:p.x,y:p.y,live:true,q:[1,0,0,0]});stopBall(cue());phase='aim';handPos=null;angle=0;update(nameOf(turn)+' placed the cue ball. Aim to shoot.');}
-const shootButton=$('shoot');
-shootButton.addEventListener('pointerdown',e=>{
- if(e.button!==0||!e.isPrimary)return;
- if(beginCharge('pointer',e.pointerId)){e.preventDefault();shootButton.setPointerCapture(e.pointerId);}
+canvas.addEventListener('pointerup',e=>{
+ if(e.pointerId===touchPlacePointer){touchPlacePointer=null;if(phase==='hand'&&canControl())placeAt(pointer(e));}
+ if(e.pointerId===touchAimPointer)touchAimPointer=null;
 });
-for(let el of [canvas,shootButton]){
+for(let event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
+ if(e.pointerId===touchAimPointer)touchAimPointer=null;
+ if(e.pointerId===touchPlacePointer)touchPlacePointer=null;
+});
+function placeCue(p){Object.assign(cue(),{x:p.x,y:p.y,live:true,q:[1,0,0,0]});stopBall(cue());phase='aim';handPos=null;angle=0;update(nameOf(turn)+' placed the cue ball. Aim to shoot.');}
+const shootButton=$('shoot'),touchShoot=$('touch-shoot'),aimPad=$('aim-pad');
+function fineAim(delta){if(phase==='aim'&&canControl()&&!charge)angle+=delta;}
+$('aim-left').addEventListener('click',()=>fineAim(-Math.PI/360));
+$('aim-right').addEventListener('click',()=>fineAim(Math.PI/360));
+let padPointer=null,padX=0;
+aimPad.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||phase!=='aim'||!canControl()||charge)return;
+ padPointer=e.pointerId;padX=e.clientX;e.preventDefault();aimPad.setPointerCapture(e.pointerId);
+});
+aimPad.addEventListener('pointermove',e=>{
+ if(e.pointerId!==padPointer)return;
+ fineAim((e.clientX-padX)*.0035);padX=e.clientX;
+});
+for(let event of ['pointerup','pointercancel','lostpointercapture'])aimPad.addEventListener(event,e=>{if(e.pointerId===padPointer)padPointer=null;});
+aimPad.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();fineAim(e.key==='ArrowLeft'?-Math.PI/360:Math.PI/360);}});
+for(let button of [shootButton,touchShoot])button.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ if(beginCharge('pointer',e.pointerId)){e.preventDefault();button.setPointerCapture(e.pointerId);}
+});
+for(let el of [canvas,shootButton,touchShoot]){
  el.addEventListener('pointerup',e=>{if(e.button===0)releaseCharge('pointer',e.pointerId);});
- el.addEventListener('pointercancel',()=>{if(charge&&charge.source==='pointer')cancelCharge();});
- el.addEventListener('lostpointercapture',()=>{if(charge&&charge.source==='pointer')cancelCharge();});
+ el.addEventListener('pointercancel',e=>{if(charge&&charge.source==='pointer'&&charge.id===e.pointerId)cancelCharge();});
+ el.addEventListener('lostpointercapture',e=>{if(charge&&charge.source==='pointer'&&charge.id===e.pointerId)cancelCharge();});
 }
 document.addEventListener('keydown',e=>{
  if(['TEXTAREA','SELECT'].includes(e.target.tagName))return;
- let shootKey=e.code==='Space'||(e.code==='Enter'&&e.target===shootButton);
- if(shootKey&&(e.target===shootButton||!['INPUT','BUTTON','SUMMARY'].includes(e.target.tagName))&&phase==='aim'){
+ let shootKey=e.code==='Space'||(e.code==='Enter'&&(e.target===shootButton||e.target===touchShoot));
+ if(shootKey&&(e.target===shootButton||e.target===touchShoot||!['INPUT','BUTTON','SUMMARY'].includes(e.target.tagName))&&phase==='aim'){
   e.preventDefault();if(!e.repeat)beginCharge('key',e.code);return;
  }
  if(['INPUT','BUTTON','SUMMARY'].includes(e.target.tagName))return;
@@ -478,7 +542,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('keyup',e=>{if(charge&&charge.source==='key'&&charge.id===e.code){e.preventDefault();releaseCharge('key',e.code);}});
 window.addEventListener('blur',cancelCharge);
-shootButton.addEventListener('click',e=>{if(e.detail===0&&!charge&&phase==='aim'&&canControl())shoot(55);});
+for(let button of [shootButton,touchShoot])button.addEventListener('click',e=>{if(e.detail===0&&!charge&&phase==='aim'&&canControl())shoot(55);});
 $('sound').onclick=()=>{enabled=!enabled;$('sound').textContent=enabled?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(enabled));if(enabled)beep(400,.07);};
 $('new').onclick=()=>{if(phase==='over'||confirm('Start a new game? The current table will be reset.')){reset();if(mode==='online'&&connected())sendState();}};
 function connectionStatus(s){$('connection-status').textContent=s;}
