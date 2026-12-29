@@ -1,5 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Corner Pocket · Billiards</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Corner Pocket Billiards · Play Free Online</title>
+<meta name="description" content="Play Corner Pocket Billiards free in your browser. Aim with the cue, take on five AI levels, or play eight-ball with a friend.">
+<link rel="canonical" href="https://mostrun.github.io/corner-pocket/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Corner Pocket Billiards — Play Free">
+<meta property="og:description" content="Grab the cue, challenge five AI levels, and play eight-ball with friends in your browser.">
+<meta property="og:url" content="https://mostrun.github.io/corner-pocket/">
+<meta property="og:image" content="https://mostrun.github.io/corner-pocket/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corner Pocket Billiards title and illustrated pool table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corner Pocket Billiards — Play Free">
+<meta name="twitter:description" content="Play eight-ball in your browser against five AI levels or with friends.">
+<meta name="twitter:image" content="https://mostrun.github.io/corner-pocket/social-card.png">
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#101c20;--panel:#19292d;--muted:#a7b9ba;--ink:#eef4ed;--gold:#e8bb70;--line:#34494b} body{margin:0;background:radial-gradient(ellipse at 50% 0%,#294345,var(--bg) 70%);color:var(--ink);font-family:Segoe UI,system-ui,sans-serif;min-height:100vh} main{max-width:1190px;margin:auto;padding:28px 24px 38px} header,.players,.controls,.actions,.playerhead,.power,.status{display:flex;align-items:center;gap:12px} header{justify-content:space-between;margin-bottom:22px} .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.19em;font-size:10px;text-transform:uppercase} h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;font-weight:500;line-height:1;margin:5px 0 0} button{font:inherit;color:var(--ink);background:#22363a;border:1px solid #40565a;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600} button:hover{background:#30484b} button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px} button:disabled{opacity:.45;cursor:default} .players{align-items:stretch;margin-bottom:14px}.player{flex:1;min-width:0;border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:15px 18px;position:relative;overflow:hidden}.player.active{border-color:var(--gold);background:linear-gradient(120deg,#303c35,#1b2d30)} .player.active:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)} .playerhead{justify-content:space-between;gap:6px}.name{font-size:18px;font-weight:650}.tag{font-size:10px;letter-spacing:.11em;font-weight:750;color:var(--gold);text-transform:uppercase}.group{font-size:13px;color:var(--muted);margin:5px 0 9px}.mini{display:flex;flex-wrap:wrap;gap:5px;min-height:19px}.dot{width:19px;height:19px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ball);box-shadow:inset -2px -3px 4px #0006,inset 2px 2px 3px #fff5;font-size:9px;color:#172126;font-weight:800}.dot.stripe{background:linear-gradient(#eee 0 24%,var(--ball) 25% 75%,#eee 76%)} .tablewrap{background:#1a292c;border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 18px 50px #0004} canvas{width:100%;display:block;border-radius:14px;touch-action:none;cursor:crosshair} .status{margin:14px 5px 0;font-size:15px;min-height:24px}.light{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #e8bb7060;flex:none}.controlpanel{margin-top:14px;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 18px}.controls{justify-content:space-between;flex-wrap:wrap;gap:18px}.power{flex:1;min-width:220px}.power label{font-size:13px;font-weight:650}.power input{flex:1;min-width:60px;accent-color:var(--gold)} output{font-variant-numeric:tabular-nums;color:var(--gold);min-width:40px;font-size:13px}.primary{background:var(--gold);color:#1c2727;border-color:var(--gold);padding:11px 24px}.primary:hover{background:#f3cf8f}.hint{font-size:13px;color:var(--muted);line-height:1.5;margin:12px 0 0} details{margin-top:17px;color:var(--muted);font-size:14px;line-height:1.6}summary{cursor:pointer;color:var(--ink);font-weight:600} details li{margin:5px 0} .quiet{font-size:13px} @media(max-width:560px){main{padding:18px 10px}header{margin-bottom:15px}.player{padding:11px 10px}.name{font-size:15px}.tag{font-size:8px}.tablewrap{padding:5px;border-radius:13px}.controlpanel{padding:12px}.actions{width:100%}.actions .primary{flex:1}.quiet{padding:8px 10px}.status{font-size:13px}}
 .power>span{font-size:13px;font-weight:650}.charge-track{height:12px;flex:1;min-width:60px;background:#101c20;border:1px solid #40565a;border-radius:20px;overflow:hidden}.charge-fill{height:100%;width:0%;background:linear-gradient(90deg,#c69149,#f1ca7e);border-radius:20px}.primary,canvas{touch-action:none;user-select:none;-webkit-user-select:none}.primary.charging{background:#f6d99e;box-shadow:0 0 18px #e8bb7055}
@@ -30,16 +44,39 @@
 .table-stage.cue-dragging .cue-hit{cursor:grabbing}
 .cue-grip-mark{pointer-events:none}
 @media (pointer:coarse), (max-width:720px){.cue-hit{stroke-width:38}}
-</style><meta name="description" content="Play Corner Pocket Billiards, an eight-ball game with five AI difficulties, realistic ball motion, and online or local multiplayer.">
-<meta name="theme-color" content="#101c20">
+
+.header-actions,.launch-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.launch-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 16px;padding:12px 16px;border:1px solid #405653;border-radius:14px;background:linear-gradient(110deg,#263e37,#19292d 70%)}
+.launch-intro p{margin:0;color:#c3d1c9;font-size:14px;line-height:1.45}
+.launch-intro strong{color:var(--ink)}
+.launch-actions button{font-size:13px;padding:8px 12px}
+.share-status{margin:0 0 12px;color:var(--gold);font-size:13px}
+.share-status:empty{display:none}
+@media(max-width:560px){.launch-intro{padding:10px 12px;align-items:flex-start;flex-direction:column;gap:8px}.launch-intro p{font-size:13px}.header-actions{justify-content:flex-end;gap:5px}.header-actions button{font-size:12px;padding:8px}}
+
+.online-panel strong{color:var(--ink)}
+.online-panel input{width:100%;min-width:0;font:inherit;color:var(--ink);background:#142327;border:1px solid #40565a;border-radius:9px;padding:10px 12px;font-size:14px}
+.online-panel input[hidden],.online-actions button[hidden]{display:none}
+.join-row{display:flex;gap:8px;margin:10px 0;align-items:center}
+.join-row button{white-space:nowrap;font-size:13px}
+</style><meta name="theme-color" content="#101c20">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
 </head><body><main>
-<header><div class="club-title"><svg class="club-mark" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="emblem"><stop stop-color="#53685d"/><stop offset=".65" stop-color="#253d34"/><stop offset="1" stop-color="#13251e"/></radialGradient></defs><circle cx="30" cy="30" r="28" fill="#ac8650"/><circle cx="30" cy="30" r="26.5" fill="#23352e" stroke="#e0bd80" stroke-width="1"/><circle cx="30" cy="30" r="22.5" fill="url(#emblem)" stroke="#a88b59" stroke-width=".7"/><circle cx="30" cy="30" r="13" fill="#16231e" stroke="#d1b47a" stroke-width="1.2"/><circle cx="30" cy="30" r="8" fill="#ede1bc"/><text x="30" y="35" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#27322a" text-anchor="middle">8</text><path d="M12 30h5m26 0h5M30 12v4m0 28v4" stroke="#c4a36b" stroke-width="1.3"/></svg><div><div class="eyebrow">Billiards club / 01</div><h1>Corner Pocket</h1></div></div><button id="new" class="quiet">New game</button></header>
+<header><div class="club-title"><svg class="club-mark" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="emblem"><stop stop-color="#53685d"/><stop offset=".65" stop-color="#253d34"/><stop offset="1" stop-color="#13251e"/></radialGradient></defs><circle cx="30" cy="30" r="28" fill="#ac8650"/><circle cx="30" cy="30" r="26.5" fill="#23352e" stroke="#e0bd80" stroke-width="1"/><circle cx="30" cy="30" r="22.5" fill="url(#emblem)" stroke="#a88b59" stroke-width=".7"/><circle cx="30" cy="30" r="13" fill="#16231e" stroke="#d1b47a" stroke-width="1.2"/><circle cx="30" cy="30" r="8" fill="#ede1bc"/><text x="30" y="35" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#27322a" text-anchor="middle">8</text><path d="M12 30h5m26 0h5M30 12v4m0 28v4" stroke="#c4a36b" stroke-width="1.3"/></svg><div><div class="eyebrow">Billiards club / 01</div><h1>Corner Pocket</h1></div></div><div class="header-actions"><button id="share-game" class="quiet">Share game</button><button id="new" class="quiet">New game</button></div></header>
+<section class="launch-intro" aria-label="About Corner Pocket"><p><strong>Free browser billiards.</strong> Play eight-ball against five AI levels or with a friend.</p><div class="launch-actions"><button id="share-challenge">Share pro challenge</button></div></section>
+<p id="share-status" class="share-status" role="status" aria-live="polite"></p>
 <div class="modebar"><label for="mode">Game mode</label><select id="mode"><option value="ai">Versus AI</option><option value="online">Online opponent</option><option value="local">Local two players</option></select></div>
 <section class="difficulty-panel" id="difficulty-panel"><div class="difficulty-head"><label for="difficulty">AI difficulty</label><output id="difficulty-name" for="difficulty">Intermediate</output></div><input type="range" id="difficulty" min="1" max="5" step="1" value="3" aria-describedby="difficulty-description"><div class="difficulty-ticks" id="difficulty-ticks"></div><p class="difficulty-description" id="difficulty-description"></p></section>
-<section class="online-panel" id="online-panel" hidden><p>One player creates an invite and shares the text with the other. The other player pastes it, creates a reply, and shares the reply back. The host pastes the reply and connects. Both players need a copy of this game open.</p><p>Internet play uses a public STUN service to find a direct connection. Some networks may prevent a connection.</p><textarea id="signal" aria-label="Connection invite or reply" placeholder="Paste an invite or reply here, or copy the text generated below."></textarea><div class="online-actions"><button id="invite">Create invite</button><button id="reply">Create reply</button><button id="connect">Connect reply</button><button id="copy">Copy text</button><button id="disconnect">Disconnect</button></div><p class="connection-status" id="connection-status" role="status">Not connected.</p></section>
+<section class="online-panel" id="online-panel" hidden>
+ <p><strong>Play with a real person.</strong> Find another player or send a friend a match link. Keep this page open while waiting and playing.</p>
+ <div class="online-actions"><button id="quick-match" class="primary">Quick match</button><button id="invite-friend">Invite a friend</button><button id="share-invite" hidden>Share invite</button><button id="disconnect">Disconnect / cancel</button></div>
+ <input id="invite-link" aria-label="Your match invite link" readonly hidden>
+ <div class="join-row"><input id="join-link" aria-label="Friend’s invite link" placeholder="Paste a friend’s invite link"><button id="join-match">Join match</button></div>
+ <p>Online connections use PeerJS Cloud to bring browsers together. Some networks may prevent a direct match.</p>
+ <p class="connection-status" id="connection-status" role="status">Not connected.</p>
+</section>
 <section class="players" aria-label="Players"><div class="player" id="p0"><div class="playerhead"><span class="name" id="name0">You</span><span class="tag" id="t0"></span></div><div class="group" id="g0"></div><div class="mini" id="m0"></div></div><div class="player" id="p1"><div class="playerhead"><span class="name" id="name1">Computer</span><span class="tag" id="t1"></span></div><div class="group" id="g1"></div><div class="mini" id="m1"></div></div></section>
 <div class="tablewrap"><div class="table-caption"><span>Eight-ball table</span><span>Emerald suede</span></div><div class="table-stage" id="table-stage"><canvas id="table" width="1084" height="584" tabindex="0" aria-label="Billiards table. Grab and drag the cue to aim. Hold and release the separate Shoot button to shoot. Arrow keys adjust aim."></canvas><svg id="cue-overlay" class="cue-overlay" viewBox="0 0 1084 584" aria-hidden="true"><defs><linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#95683e"/><stop offset=".27" stop-color="#dfb77b"/><stop offset=".5" stop-color="#f7dba4"/><stop offset=".8" stop-color="#c89a61"/><stop offset="1" stop-color="#805633"/></linearGradient><linearGradient id="grip" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38271c"/><stop offset=".45" stop-color="#936948"/><stop offset="1" stop-color="#38241a"/></linearGradient><pattern id="wrap" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#d2a477" stroke-opacity=".35" stroke-width=".8"/></pattern></defs><g id="cue-art"><path d="M0 -2 L-580 -6 Q-586 0 -580 6 L0 2Z" fill="url(#shaft)" stroke="#5c402a" stroke-width=".6"/><path d="M-15 -1 L-385 -3 M-18 1 L-385 2" stroke="#9b7448" stroke-opacity=".45" stroke-width=".6"/><path d="M-390 -4.7 L-578 -6 L-578 6 L-390 4.7Z" fill="url(#grip)"/><path d="M-420 -5 L-550 -6 L-550 6 L-420 5Z" fill="url(#wrap)"/><path d="M-388 -4.7V4.7 M-416 -5V5 M-552 -6V6 M-578 -6V6" stroke="#d0ad70" stroke-width="2"/><path d="M-580 -6 Q-586 0 -580 6" fill="#28231e"/><path d="M-3 -2 L-14 -2.2 L-14 2.2 L-3 2Z" fill="#e9ddbc"/><path d="M0 -2 L-3 -2 L-3 2 L0 2Z" fill="#326a91"/><circle class="cue-grip-mark" cx="-55" cy="0" r="5" fill="#e8bb70" stroke="#5c402a" stroke-width="1.5"/><path id="cue-hit" class="cue-hit" d="M 0 0 L -580 0"/></g></svg></div></div>
 <div class="status" role="status" aria-live="polite"><span class="light"></span><span id="status"></span></div>
@@ -88,6 +125,30 @@ function initDifficulty(){
  $('difficulty').addEventListener('input',e=>setDifficulty(e.target.value));
  let saved=3;try{saved=Number(window.localStorage.getItem('corner-pocket-difficulty'))||3;}catch(e){}
  setDifficulty(saved,false);
+}
+function initMarketing(){
+ const base='https://mostrun.github.io/corner-pocket/';
+ async function shareGame(challenge){
+  const url=new URL(base);
+  url.searchParams.set('utm_source','player_share');
+  url.searchParams.set('utm_medium','share');
+  if(challenge){url.searchParams.set('challenge','pro');url.searchParams.set('utm_campaign','pro_challenge');}
+  const title=challenge?'Corner Pocket Professional Challenge':'Corner Pocket Billiards';
+  const text=challenge?'Can you beat Billiards Professional?':'Play free eight-ball in your browser.';
+  const status=$('share-status');
+  if(navigator.share){
+   try{await navigator.share({title,text,url:url.href});status.textContent='Share sheet closed.';return;}
+   catch(e){if(e.name==='AbortError')return;}
+  }
+  try{await navigator.clipboard.writeText(url.href);status.textContent='Game link copied.';}
+  catch(e){window.prompt('Copy this game link',url.href);}
+ }
+ $('share-game').addEventListener('click',()=>shareGame(false));
+ $('share-challenge').addEventListener('click',()=>shareGame(true));
+ if(window.location&&new URLSearchParams(window.location.search).get('challenge')==='pro'){
+  setDifficulty(5,false);
+  $('share-status').textContent='Professional challenge ready. Good luck!';
+ }
 }
 function initCueContact(){
  let buttons=[...document.querySelectorAll('[data-spin]')];
@@ -561,9 +622,12 @@ window.addEventListener('blur',cancelCharge);
 for(let button of [shootButton,touchShoot])button.addEventListener('click',e=>{if(e.detail===0&&!charge&&phase==='aim'&&canControl())shoot(55);});
 $('sound').onclick=()=>{enabled=!enabled;$('sound').textContent=enabled?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(enabled));if(enabled)beep(400,.07);};
 $('new').onclick=()=>{if(phase==='over'||confirm('Start a new game? The current table will be reset.')){reset();if(mode==='online'&&connected())sendState();}};
+let onlinePeer=null,onlineGeneration=0,onlineRetry=null,onlineIntent='',peerLibrary=null,inviteUrl='';
+const quickLobby='corner-pocket-quick-8ball-2026-v1';
 function connectionStatus(s){$('connection-status').textContent=s;}
 function send(msg){if(!connected())return false;try{channel.send(JSON.stringify(msg));return true;}catch(e){connectionStatus('Connection interrupted. Reconnect to continue.');return false;}}
 function sendState(){send({type:'state',balls:balls.map(b=>({n:b.n,x:b.x,y:b.y,live:b.live,q:b.q})),turn,groups,phase,breakShot});}
+// Game messages use the same state and shot format for every connection.
 function receive(msg){
  if(!msg||typeof msg!=='object')return;
  if(msg.type==='state'){
@@ -578,73 +642,149 @@ function receive(msg){
   placeCue(msg);
  }
 }
+
 function closePeer(){
- let old=pc;pc=null;channel=null;role=null;awaitingState=false;localShot=false;
- if(old)old.close();
+ ++onlineGeneration;clearTimeout(onlineRetry);onlineRetry=null;
+ let old=onlinePeer;onlinePeer=null;pc=null;channel=null;role=null;awaitingState=false;localShot=false;
+ inviteUrl='';$('share-invite').hidden=true;$('invite-link').hidden=true;$('invite-link').value='';
+ if(old&&!old.destroyed)old.destroy();
+}
+function loadPeerLibrary(){
+ if(window.Peer)return Promise.resolve();
+ if(!peerLibrary)peerLibrary=new Promise((resolve,reject)=>{
+  let script=document.createElement('script');script.src='./peerjs.min.js';
+  script.onload=()=>window.Peer?resolve():reject(new Error('Online play could not load.'));
+  script.onerror=()=>{peerLibrary=null;script.remove();reject(new Error('Online play could not load. Check your connection.'));};
+  document.head.append(script);
+ });
+ return peerLibrary;
 }
 function bindChannel(ch,owner){
  channel=ch;
  ch.onopen=()=>{
   if(pc!==owner||channel!==ch)return;
   connectionStatus('Connected. '+(role===0?'You are the host.':'You are the guest.'));
+  $('share-invite').hidden=true;$('invite-link').hidden=true;
   if(role===0){reset();sendState();}else{phase='waiting';update('Connected. Waiting for the host’s table.');}
  };
  ch.onmessage=e=>{if(pc!==owner||channel!==ch)return;try{receive(JSON.parse(e.data));}catch(err){connectionStatus('Could not read a game update.');}};
  ch.onclose=()=>{
   if(pc!==owner||channel!==ch)return;
-  cancelCharge();phase='waiting';awaitingState=false;localShot=false;connectionStatus('Opponent disconnected. Create a new invite to reconnect.');update('Online connection closed.');
+  cancelCharge();phase='waiting';awaitingState=false;localShot=false;connectionStatus('Opponent disconnected. Start a new match to play again.');update('Online connection closed.');
  };
 }
-function makePeer(myRole){
- closePeer();
- if(!window.RTCPeerConnection)throw new Error('This browser does not support peer connections.');
- role=myRole;pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
- let owner=pc;
- owner.ondatachannel=e=>{if(pc===owner)bindChannel(e.channel,owner);};
- owner.onconnectionstatechange=()=>{if(pc===owner&&owner.connectionState==='failed'){cancelCharge();phase='waiting';connectionStatus('Connection failed. Try a new invite.');update('Online connection failed.');}};
- phase='waiting';update('Setting up the online connection.');return owner;
+function retryQuick(generation){
+ if(generation!==onlineGeneration||mode!=='online')return;
+ closePeer();phase='waiting';update('Searching for an opponent.');
+ connectionStatus('Searching for an opponent…');
+ onlineRetry=setTimeout(()=>startOnline('quick'),900+Math.random()*1400);
 }
-async function gather(owner){
- if(owner.iceGatheringState==='complete')return;
- await new Promise(resolve=>{
-  let timer=setTimeout(done,15000);
-  function done(){clearTimeout(timer);owner.removeEventListener('icegatheringstatechange',check);resolve();}
-  function check(){if(owner.iceGatheringState==='complete')done();}
-  owner.addEventListener('icegatheringstatechange',check);check();
+function onlineFailure(generation,message){
+ if(generation!==onlineGeneration)return;
+ closePeer();phase='waiting';update('Online play is waiting.');
+ connectionStatus(message);
+}
+function bindGameConnection(conn,peer,generation){
+ if(generation!==onlineGeneration||channel){conn.close();return;}
+ let opened=false,finished=false,owner={peer};
+ pc=owner;
+ let bridge={get readyState(){return conn.open?'open':'connecting';},send:data=>conn.send(data)};
+ bindChannel(bridge,owner);
+ const timer=setTimeout(()=>{if(!opened){conn.close();failed();}},25000);
+ const failed=()=>{
+  if(finished||generation!==onlineGeneration||pc!==owner)return;
+  finished=true;clearTimeout(timer);
+  if(opened){if(bridge.onclose)bridge.onclose();closePeer();return;}
+  pc=null;channel=null;
+  if(onlineIntent==='quick-guest'){retryQuick(generation);return;}
+  if(onlineIntent==='quick-host'||onlineIntent==='invite'){
+   connectionStatus('Connection did not complete. Waiting for another player.');return;
+  }
+  onlineFailure(generation,'Could not join. Ask the host for a fresh invite.');
+ };
+ conn.on('open',()=>{
+  if(generation!==onlineGeneration||pc!==owner){conn.close();return;}
+  opened=true;clearTimeout(timer);
+  // Free the quick-match waiting slot while keeping this match connected.
+  if(!peer.disconnected)peer.disconnect();
+  bridge.onopen();
+ });
+ conn.on('data',data=>bridge.onmessage({data}));
+ conn.on('close',failed);conn.on('error',failed);
+}
+function createOnlinePeer(intent,generation,target){
+ if(generation!==onlineGeneration)return;
+ onlineIntent=intent;
+ let peer=intent==='quick-host'?new window.Peer(quickLobby):new window.Peer();
+ onlinePeer=peer;
+ role=(intent==='quick-host'||intent==='invite')?0:1;
+ peer.on('open',id=>{
+  if(generation!==onlineGeneration||onlinePeer!==peer)return;
+  if(intent==='invite'){
+   let url=new URL('https://mostrun.github.io/corner-pocket/');url.searchParams.set('join',id);url.searchParams.set('utm_source','match_invite');
+   inviteUrl=url.href;$('invite-link').value=inviteUrl;$('invite-link').hidden=false;$('share-invite').hidden=false;
+   connectionStatus('Invite ready. Share the link and keep this page open.');
+  }else if(intent==='quick-host')connectionStatus('Waiting for another player to join quick match…');
+  else{
+   connectionStatus('Connecting to opponent…');
+   let conn=peer.connect(intent==='quick-guest'?quickLobby:target,{serialization:'json',reliable:true});
+   bindGameConnection(conn,peer,generation);
+  }
+ });
+ peer.on('connection',conn=>{
+  if(generation!==onlineGeneration||onlinePeer!==peer||role!==0||channel){conn.close();return;}
+  bindGameConnection(conn,peer,generation);
+ });
+ peer.on('error',err=>{
+  if(generation!==onlineGeneration||onlinePeer!==peer)return;
+  if(intent==='quick-host'&&err.type==='unavailable-id'){
+   onlinePeer=null;if(!peer.destroyed)peer.destroy();createOnlinePeer('quick-guest',generation);return;
+  }
+  if(intent==='quick-guest'&&err.type==='peer-unavailable'){retryQuick(generation);return;}
+  onlineFailure(generation,'Online connection unavailable. Please try again.');
  });
 }
-function readSignal(type){
- let d;try{d=JSON.parse($('signal').value);}catch(e){throw new Error('Paste a valid invite or reply first.');}
- if(d.type!==type||typeof d.sdp!=='string')throw new Error('Paste the '+(type==='offer'?'invite':'reply')+' text first.');
- return d;
+async function startOnline(intent,target){
+ if(connected()){connectionStatus('Disconnect the current match first.');return;}
+ closePeer();let generation=onlineGeneration;
+ phase='waiting';update('Setting up online play.');connectionStatus('Connecting to the match service…');
+ try{
+  await loadPeerLibrary();
+  if(generation!==onlineGeneration)return;
+  createOnlinePeer(intent==='quick'?'quick-host':intent,generation,target);
+ }catch(e){onlineFailure(generation,e.message||'Online play could not start.');}
 }
-async function signalAction(fn){
- try{await fn();}catch(e){connectionStatus(e.message||'Connection setup failed.');}
+function inviteId(value){
+ let text=value.trim();
+ try{let url=new URL(text);text=url.searchParams.get('join')||'';}catch(e){}
+ return /^[a-zA-Z0-9_-]{8,100}$/.test(text)?text:'';
 }
-$('invite').onclick=()=>signalAction(async()=>{
- let owner=makePeer(0);bindChannel(owner.createDataChannel('billiards',{ordered:true}),owner);
- connectionStatus('Preparing invite…');
- await owner.setLocalDescription(await owner.createOffer());await gather(owner);
- if(pc!==owner)return;$('signal').value=JSON.stringify(owner.localDescription);connectionStatus('Invite ready. Copy it to your opponent, then paste their reply here.');
-});
-$('reply').onclick=()=>signalAction(async()=>{
- let offer=readSignal('offer'),owner=makePeer(1);connectionStatus('Preparing reply…');
- await owner.setRemoteDescription(offer);await owner.setLocalDescription(await owner.createAnswer());await gather(owner);
- if(pc!==owner)return;$('signal').value=JSON.stringify(owner.localDescription);connectionStatus('Reply ready. Copy it back to the host.');
-});
-$('connect').onclick=()=>signalAction(async()=>{
- let answer=readSignal('answer');if(!pc||role!==0)throw new Error('Create an invite first.');
- await pc.setRemoteDescription(answer);connectionStatus(connected()?'Connected.':'Connecting to opponent…');
-});
-$('copy').onclick=()=>signalAction(async()=>{
- let field=$('signal');if(!field.value)throw new Error('There is no connection text to copy yet.');
- if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(field.value);connectionStatus('Connection text copied.');return;}catch(e){}}
- field.focus();field.select();if(document.execCommand('copy'))connectionStatus('Connection text copied.');else connectionStatus('Text selected. Copy it manually.');
-});
-$('disconnect').onclick=()=>{closePeer();$('signal').value='';connectionStatus('Disconnected.');reset();};
-$('mode').onchange=()=>{
- closePeer();mode=$('mode').value;$('online-panel').hidden=mode!=='online';$('difficulty-panel').hidden=mode!=='ai';$('signal').value='';connectionStatus('Not connected.');reset();
+async function shareInvite(){
+ if(!inviteUrl)return;
+ if(navigator.share){try{await navigator.share({title:'Corner Pocket match',text:'Join my billiards match!',url:inviteUrl});return;}catch(e){if(e.name==='AbortError')return;}}
+ try{await navigator.clipboard.writeText(inviteUrl);connectionStatus('Invite link copied. Send it to your friend.');}
+ catch(e){$('invite-link').focus();$('invite-link').select();connectionStatus('Select and copy the invite link.');}
+}
+$('quick-match').onclick=()=>startOnline('quick');
+$('invite-friend').onclick=()=>startOnline('invite');
+$('share-invite').onclick=shareInvite;
+$('join-match').onclick=()=>{
+ let id=inviteId($('join-link').value);
+ if(!id){connectionStatus('Paste a valid Corner Pocket invite link first.');return;}
+ startOnline('join',id);
 };
+$('disconnect').onclick=()=>{closePeer();connectionStatus('Disconnected.');reset();};
+$('mode').onchange=()=>{
+ closePeer();mode=$('mode').value;$('online-panel').hidden=mode!=='online';$('difficulty-panel').hidden=mode!=='ai';connectionStatus('Not connected.');reset();
+};
+function initOnlineInvite(){
+ if(!window.location)return;
+ let id=inviteId(new URLSearchParams(window.location.search).get('join')||'');
+ if(!id)return;
+ $('mode').value='online';$('join-link').value=id;
+ connectionStatus('Invite found. Press Join match to connect.');
+}
+
 function round(x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();}
 function circle(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();}
 function line(x,y,xx,yy,col,width=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();}
@@ -876,7 +1016,7 @@ function frame(ts){
  }}}else acc=0;
  render();requestAnimationFrame(frame);
 }
-mode=$('mode').value||'ai';$('online-panel').hidden=mode!=='online';$('difficulty-panel').hidden=mode!=='ai';initDifficulty();initCueContact();reset();requestAnimationFrame(frame);
+initOnlineInvite();mode=$('mode').value||'ai';$('online-panel').hidden=mode!=='online';$('difficulty-panel').hidden=mode!=='ai';initDifficulty();initCueContact();initMarketing();reset();requestAnimationFrame(frame);
 })();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {

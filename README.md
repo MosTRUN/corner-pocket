@@ -1,6 +1,14 @@
 # Corner Pocket Billiards
 
-An eight-ball browser game with five AI difficulties, local multiplayer, and peer-to-peer online play.
+Play [Corner Pocket Billiards](https://mostrun.github.io/corner-pocket/) free in your browser. Grab the cue to aim, choose from five AI difficulties, play locally, or connect with another player.
+
+## Online play
+
+Choose **Online opponent** and then **Quick match** to wait for another player. To play with a friend, choose **Invite a friend**, then **Share invite**. Your friend opens the link and selects **Join match**. Keep both pages open while playing.
+
+Online connections use PeerJS Cloud for matchmaking and direct browser connections for gameplay. Some networks cannot establish a direct connection. The public service may be unavailable, and this version has no relay or dedicated matchmaking server.
+
+The bundled PeerJS client is distributed under the MIT license in `peerjs-LICENSE.txt`.
 
 ## Publish with GitHub Pages
 
